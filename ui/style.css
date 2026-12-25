@@ -1,0 +1,184 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #eff3f7;
+  color: #192d42;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  background: #102942;
+  color: white;
+  justify-content: space-between;
+  padding: 17px 5%;
+}
+strong {
+  font-size: 22px;
+}
+a {
+  color: #9ef2d9;
+  text-decoration: none;
+}
+main {
+  max-width: 1220px;
+  margin: auto;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 32px;
+}
+form,
+article,
+dialog {
+  background: white;
+  border: 1px solid #dae2eb;
+  border-radius: 16px;
+  padding: 20px;
+}
+form {
+  align-self: start;
+}
+h2 {
+  margin: 0 auto 12px 0;
+  font-size: 22px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+label,
+small {
+  display: block;
+  color: #466077;
+  font-size: 14px;
+  margin-top: 9px;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border-radius: 8px;
+  padding: 8px 11px;
+  border: 1px solid #cad6df;
+  background: white;
+  color: inherit;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+}
+button {
+  cursor: pointer;
+  font-size: 14px;
+  color: #14485b;
+}
+button:hover {
+  border-color: #078271;
+}
+.primary,
+b {
+  background: #087664;
+  color: white;
+  border: 0;
+}
+b {
+  font-size: 13px;
+  border-radius: 18px;
+  padding: 3px 12px;
+}
+article {
+  margin-bottom: 15px;
+}
+footer {
+  margin-top: 14px;
+}
+p {
+  color: #526980;
+}
+pre,
+article {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+dialog {
+  width: min(90%, 550px);
+}
+dialog::backdrop {
+  background: #122e4677;
+}
+section,
+label {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
+@media print {
+  header,
+  main,
+  footer {
+    display: none;
+  }
+  dialog[open] {
+    position: static;
+    border: 0;
+    width: 100%;
+    max-height: none;
+  }
+  body {
+    background: white;
+  }
+}
+#manual a {
+  padding: 9px 14px;
+  border-radius: 8px;
+}
+#route {
+  color: #076957;
+  font-weight: bold;
+}
+header a {
+  margin-left: auto;
+}
+#saved {
+  flex: 1;
+}
+#summary {
+  background: #d9eee9;
+  color: #10554a;
+  border-radius: 10px;
+  padding: 12px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+article footer {
+  gap: 6px;
+}
+article button {
+  padding: 7px 9px;
+}
+#editor .row {
+  margin-top: 5px;
+}

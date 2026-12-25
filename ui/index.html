@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="bn">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; object-src 'none'; base-uri 'none'"
+  /><title>NEO</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong>▥　NEO</strong
+    ><a
+      target="_blank"
+      rel="noopener noreferrer"
+      href="https://www.irctc.co.in/nget/train-search"
+      >IRCTC • ট্রেন খুঁজুন ↗</a
+    ><button id="guide">ম্যানুয়াল CAPTCHA</button>
+  </header>
+  <main>
+    <form id="editor">
+      <h2 id="heading">নতুন যাত্রা</h2>
+      <div class="pair">
+        <label
+          >কোথা থেকে<input required name="origin" placeholder="হাওড়া" /></label
+        ><label
+          >কোথায়<input required name="dest" placeholder="দিল্লি"
+        /></label>
+        <label>যাত্রার তারিখ<input required type="date" name="day" /></label
+        ><label
+          >ট্রেন নম্বর<input
+            name="train"
+            pattern="[0-9]{5}"
+            placeholder="12301"
+        /></label>
+        <label
+          >শ্রেণি<select name="coach">
+            <option>SL</option>
+            <option>3A</option>
+            <option>2A</option>
+            <option>1A</option>
+            <option>3E</option>
+            <option>CC</option>
+            <option>EC</option>
+            <option>2S</option>
+            <option>Other</option>
+          </select></label
+        >
+        <label
+          >কোটা<select name="quota">
+            <option>General</option>
+            <option>Tatkal</option>
+            <option>Premium Tatkal</option>
+            <option>Other</option>
+          </select></label
+        >
+      </div>
+      <label
+        >যাত্রীর নাম ও বয়স • প্রতি লাইনে একজন<textarea
+          required
+          name="people"
+          rows="3"
+          placeholder="রহিম, ৩২"
+        ></textarea>
+      </label>
+      <div class="row">
+        <select id="saved" aria-label="আগের যাত্রী"></select
+        ><button type="button" id="addPerson">যোগ করুন</button>
+      </div>
+      <div class="pair">
+        <label
+          >PNR<input
+            name="pnr"
+            placeholder="১০ অঙ্ক"
+            pattern="[0-9]{10}" /></label
+        ><label
+          >ভাড়া ₹<input name="fare" type="number" min="0" step=".01"
+        /></label>
+      </div>
+      <label
+        >বর্তমান অবস্থা<select name="status">
+          <option>খসড়া</option>
+          <option>অপেক্ষায়</option>
+          <option>RAC</option>
+          <option>নিশ্চিত</option>
+          <option>বাতিল</option>
+        </select></label
+      >
+      <label
+        >নোট<textarea
+          rows="2"
+          name="notes"
+          placeholder="সিট, কোচ বা অন্য তথ্য"
+        ></textarea>
+      </label>
+      <footer>
+        <button class="primary">সেভ করুন</button
+        ><button type="reset">ফর্ম সাফ করুন</button>
+      </footer>
+      <small
+        >শুধু এই ডিভাইসে সেভ হবে। পাসওয়ার্ড, OTP বা ব্যাঙ্কের তথ্য লিখবেন
+        না।</small
+      >
+    </form>
+    <section>
+      <div class="row">
+        <h2>যাত্রার খাতা</h2>
+        <button id="backup">ব্যাকআপ ↓</button
+        ><button id="restore">ইমপোর্ট ↑</button
+        ><input type="file" id="upload" hidden accept=".json" />
+      </div>
+      <div class="pair">
+        <input
+          type="search"
+          id="query"
+          aria-label="খুঁজুন"
+          placeholder="নাম, স্টেশন, ট্রেন বা PNR"
+        /><select id="filter" aria-label="অবস্থা">
+          <option value="">সব অবস্থা</option>
+        </select>
+      </div>
+      <div class="pair">
+        <label>যাত্রার শুরু<input type="date" id="from" /></label
+        ><label>যাত্রার শেষ<input type="date" id="to" /></label>
+      </div>
+      <footer>
+        <button id="clear">ফিল্টার মুছুন</button
+        ><button id="csv">রিপোর্ট CSV ↓</button>
+      </footer>
+      <p id="summary"></p>
+      <div id="list"></div>
+    </section>
+  </main>
+  <dialog>
+    <h2>যাত্রার বিবরণ</h2>
+    <p>ব্যক্তিগত রেকর্ড • ভ্রমণের টিকিট নয়</p>
+    <pre></pre>
+    <footer>
+      <button id="print">প্রিন্ট / PDF</button
+      ><button id="close">বন্ধ করুন</button>
+    </footer>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <h2 id="manual-title">IRCTC-তে CAPTCHA পূরণ</h2>
+    <p id="route"></p>
+    <p>
+      IRCTC খুলে ঠিকানা www.irctc.co.in কি না দেখে নিন। লগইন বা বুকিংয়ের সময়
+      CAPTCHA এলে সেখানেই নিজে পূরণ করুন।
+    </p>
+    <p id="hint">NEO আপনার CAPTCHA বা OTP পড়ে না।</p>
+    <footer>
+      <a
+        class="primary"
+        id="official"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://www.irctc.co.in/nget/train-search"
+        >IRCTC খুলুন ↗</a
+      ><button id="return">খাতায় ফিরুন</button>
+    </footer>
+  </dialog>
+  <script src="app.js"></script>
+</html>

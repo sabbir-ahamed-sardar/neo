@@ -1,0 +1,26 @@
+{
+  "name": "neo",
+  "productName": "NEO",
+  "version": "0.3.0",
+  "description": "Offline journey register",
+  "author": "NEO",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "test": "node smoke.cjs"
+  },
+  "devDependencies": {
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.12",
+    "playwright": "^1.56.1"
+  },
+  "build": {
+    "appId": "io.github.sabbir-ahamed-sardar.neo",
+    "files": [
+      "main.cjs",
+      "ui/**/*"
+    ]
+  },
+  "license": "MIT"
+}

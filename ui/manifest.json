@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "NEO • Journey register",
+  "version": "0.3.0",
+  "action": { "default_title": "Open NEO" },
+  "background": { "service_worker": "worker.js" }
+}
